@@ -1,0 +1,82 @@
+AP-PUB-001 v0.3 | Author-side AI-assisted execution | December 11, 2026
+Python 3.13.5 | Linux x86_64
+Command: python verify_exercise.py
+Exit: 0
+Baseline JSON matches v0.2 recorded baseline. Test 22 documents a known limitation, not successful detection of source corruption.
+
+test_01_baseline (__main__.Checks.test_01_baseline) ... ok
+test_02_zero_dispute (__main__.Checks.test_02_zero_dispute) ... ok
+test_03_mapping (__main__.Checks.test_03_mapping) ... ok
+test_04_stale_review (__main__.Checks.test_04_stale_review) ... ok
+test_05_unknown (__main__.Checks.test_05_unknown) ... ok
+test_06_same_reviewer (__main__.Checks.test_06_same_reviewer) ... ok
+test_07_missing_evidence (__main__.Checks.test_07_missing_evidence) ... ok
+test_08_missing_amount (__main__.Checks.test_08_missing_amount) ... ok
+test_09_wrong_amount (__main__.Checks.test_09_wrong_amount) ... ok
+test_10_duplicate (__main__.Checks.test_10_duplicate) ... ok
+test_11_missing_id (__main__.Checks.test_11_missing_id) ... ok
+test_12_wrong_cutoff (__main__.Checks.test_12_wrong_cutoff) ... ok
+test_13_wrong_total (__main__.Checks.test_13_wrong_total) ... ok
+test_14_completion (__main__.Checks.test_14_completion) ... ok
+test_15_nonzero_closure (__main__.Checks.test_15_nonzero_closure) ... ok
+test_16_bad_flag (__main__.Checks.test_16_bad_flag) ... ok
+test_17_resolved_dispute (__main__.Checks.test_17_resolved_dispute) ... ok
+test_18_missing_owner (__main__.Checks.test_18_missing_owner) ... ok
+test_19_scope_confirmed (__main__.Checks.test_19_scope_confirmed) ... ok
+test_20_zero_balance_migration (__main__.Checks.test_20_zero_balance_migration) ... ok
+test_21_unknown_intent (__main__.Checks.test_21_unknown_intent) ... ok
+test_22_known_limit_offsetting_amounts (__main__.Checks.test_22_known_limit_offsetting_amounts) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.008s
+
+OK
+
+{
+  "results": [
+    {
+      "order_id": "PO-101",
+      "disposition": "MIGRATE_CANDIDATE",
+      "open_usd": "8000.00",
+      "reason": "Prepared evidence conditions satisfied"
+    },
+    {
+      "order_id": "PO-102",
+      "disposition": "CLOSE_CANDIDATE",
+      "open_usd": "0.00",
+      "reason": "Prepared evidence conditions satisfied"
+    },
+    {
+      "order_id": "PO-103",
+      "disposition": "HOLD",
+      "open_usd": "0.00",
+      "reason": "Invoice issue not cleared"
+    },
+    {
+      "order_id": "PO-104",
+      "disposition": "HOLD",
+      "open_usd": "7000.00",
+      "reason": "Destination mapping not verified"
+    },
+    {
+      "order_id": "PO-105",
+      "disposition": "HOLD",
+      "open_usd": "5000.00",
+      "reason": "Review version stale"
+    }
+  ],
+  "dispositions": {
+    "MIGRATE_CANDIDATE": {
+      "count": 1,
+      "open_usd": "8000.00"
+    },
+    "CLOSE_CANDIDATE": {
+      "count": 1,
+      "open_usd": "0.00"
+    },
+    "HOLD": {
+      "count": 3,
+      "open_usd": "12000.00"
+    }
+  }
+}

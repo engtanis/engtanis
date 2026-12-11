@@ -1,0 +1,5 @@
+Targeted author-side mutation probes, December 11, 2026
+Only disposable copies altered; not full mutation coverage.
+scope: removing rule caused test_19_scope_confirmed to fail (exit 1).
+zero migration: removing rule caused test_20_zero_balance_migration to fail (exit 1).
+unknown intent: removing rule caused test_21_unknown_intent to fail (exit 1).
